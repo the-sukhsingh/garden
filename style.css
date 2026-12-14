@@ -106,14 +106,14 @@ canvas.stamping { cursor: copy; }
   background: var(--ink); color: #fdf6e3; font-size: 13.5px; padding: 7px 15px; border-radius: 999px;
   pointer-events: none; white-space: nowrap; font-family: "Inter", system-ui, sans-serif;
 }
-#gift { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 3; transition: opacity .8s ease; }
+#gift { position: absolute; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); z-index: 3; transition: opacity .8s ease; }
 #gift:not(.done) { opacity: 0; pointer-events: none; }
 .giftbar {
   display: flex; align-items: center; gap: 6px; font-family: "Inter", system-ui, sans-serif; font-size: 14.5px; background: rgba(253,253,250,.94);
   border: 1px solid var(--line); border-radius: 999px; padding: 6px 7px 6px 18px;
   box-shadow: 0 10px 30px rgba(44,74,24,.16);
 }
-.giftbar button { border: 0; background: none; padding: 7px 9px; color: var(--soft); }
+.giftbar button { border: 0; background: none; padding: 7px 9px; color: var(--soft); white-space: nowrap; }
 .giftbar button:hover { color: var(--ink); }
 .giftbar .primary { background: var(--green); color: #fff; }
 .giftbar .primary:hover { background: var(--green-deep); color: #fff; }
@@ -130,6 +130,8 @@ canvas.stamping { cursor: copy; }
   .panel { grid-row: 2; border-right: 0; border-top: 1px solid var(--line); max-height: 44dvh; padding: 18px 20px; gap: 14px; }
   .panel h1 { font-size: 25px; }
   .mapbtn svg { width: 40px; }
+  .giftbar { font-size: 14px; padding: 5px 6px 5px 14px; }
+  .giftbar .primary.small { font-size: 14.5px; padding: 8px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #gift, .primary, .segmented button, .mapbtn { transition: none; }
