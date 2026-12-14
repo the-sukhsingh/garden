@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garden Letters</title>
+<script>
+/* a letter link shows the lawn alone from the first moment, before anything has loaded */
+if (/[?&](m|say)=/.test(location.search)) document.documentElement.classList.add('gift');
+</script>
+<meta name="description" content="Someone left you something in the grass.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A letter in the grass">
+<meta property="og:description" content="Someone left you something in the grass. Open it to see.">
+<meta name="theme-color" content="#fdfdfa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C16 18 12 12 6 6c8 1 12 6 13 13C20 12 24 7 28 4c-2 8-4 16-12 24z' fill='%232f7d1e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Pacifico&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="panel" id="edit">
+    <h1>Garden Letters</h1>
+
+    <input id="say" type="text" maxlength="48" placeholder="Write a word for a friend" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="What to write on the grass">
+
+    <div id="styles" class="segmented" role="group" aria-label="How to write it"></div>
+
+    <div id="colourField">
+      <div id="colours" class="swatches" role="group" aria-label="Flower colour"></div>
+    </div>
+
+    <section class="mapcard" id="punjabCard" aria-label="Punjab map">
+      <button id="punjabMapBtn" class="mapbtn" type="button" aria-pressed="false">
+        <svg id="punjabSvg" viewBox="0 0 100 113.3" role="img" aria-label="Map of Punjab, India">
+          <path id="punjabPath" d=""/>
+          <circle id="punjabAmritsar" r="2.6"><title>Amritsar</title></circle>
+          <circle id="punjabLudhiana" r="2.6"><title>Ludhiana</title></circle>
+        </svg>
+        <span class="mapname">Punjab</span>
+      </button>
+    </section>
+
+    <div class="settings" id="settingsPanel">
+      <div class="setrow"><span>Font</span><div id="wordFont" class="setgroup" role="group" aria-label="Word font"></div></div>
+      <div class="setrow"><span>Weight</span><div id="weightGroup" class="setgroup" role="group" aria-label="Font weight"></div></div>
+      <div class="setrow" id="flowerSizeRow" hidden><span>Flower size</span><div id="flowerSizeGroup" class="setgroup" role="group" aria-label="Flower size"></div></div>
+      <div class="setrow" id="cutWidthRow"><span>Cut width</span><div id="cutWidthGroup" class="setgroup" role="group" aria-label="Cut width"></div></div>
+    </div>
+
+    <div class="actions">
+      <button id="undo" type="button">Undo drawing</button>
+      <button id="save" type="button">Save picture</button>
+    </div>
+
+    <button id="link" type="button" class="primary">Copy link for a friend</button>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="canvaswrap" id="canvasWrap">
+      <canvas id="c" aria-label="A patch of grass you can write on. Drag to plant flowers or cut the grass."></canvas>
+      <div id="ghost" class="ghost" hidden></div>
+    </div>
+    <p id="stampHint" class="stamphint" hidden>Tap the lawn to stamp Punjab · Esc to cancel</p>
+    <div id="gift" hidden>
+      <div class="giftbar">
+        <button id="again" type="button">↻ Watch again</button>
+        <button id="reply" type="button" class="primary small">Write one back</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

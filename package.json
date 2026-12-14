@@ -1,0 +1,10 @@
+{
+  "name": "garden-letters",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A letter in the grass — write a word in cut grass or flowers and send the link.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve . -l 5173"
+  }
+}
