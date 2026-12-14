@@ -407,7 +407,22 @@ function undo() {
   paintCut();
   flowersDirty = true;
 }
-const track = (ev, data) => { try { window.umami?.track(ev, data); } catch {} };
+const pendingEvents = [];
+function flushEvents() {
+  if (!window.umami?.track) return;
+  while (pendingEvents.length) {
+    const [ev, data] = pendingEvents.shift();
+    try { window.umami.track(ev, data); } catch {}
+  }
+}
+const track = (ev, data) => {
+  try {
+    if (window.umami?.track) { window.umami.track(ev, data); return; }
+    pendingEvents.push([ev, data]);
+  } catch {}
+};
+const umamiScript = document.querySelector('script[src*="umami"]');
+if (umamiScript) umamiScript.addEventListener('load', flushEvents, { once: true });
 document.getElementById('undo').onclick = undo;
 document.getElementById('save').onclick = () => { wantSave = true; track('save-picture', { style }); };
 
@@ -1148,6 +1163,7 @@ const fontPromise = (async () => {
     applyGift();
     fit();
     compose({ gift: true, delay: 1.4 }); // a moment of plain lawn first
+    track('gift-open', { style });
   } else {
     compose();
     if (matchMedia('(hover: hover)').matches) say.focus();
