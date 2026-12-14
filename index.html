@@ -18,7 +18,15 @@ if (/[?&](m|say)=/.test(location.search)) document.documentElement.classList.add
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Pacifico&display=swap">
 <link rel="stylesheet" href="style.css">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="e35bc691-1108-4991-91e3-41b6a7c94cc7" data-exclude-search="true"></script>
+<script>
+window.umamiBeforeSend = function (_type, payload) {
+  if (payload) {
+    payload.url = location.origin + (/[?&](m|say)=/.test(location.search) ? '/gift' : '/');
+  }
+  return payload;
+};
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e35bc691-1108-4991-91e3-41b6a7c94cc7" data-exclude-search="true" data-before-send="umamiBeforeSend"></script>
 </head>
 <body>
 <div class="app">

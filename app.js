@@ -350,8 +350,16 @@ const giftReady = (async () => {
 })();
 
 // ---------- controls ----------
-let typingTimer = 0;
-say.addEventListener('input', () => { clearTimeout(typingTimer); typingTimer = setTimeout(() => { text = say.value; compose(); }, 300); });
+let typingTimer = 0, trackWordTimer = 0, lastTrackedWord = '';
+say.addEventListener('input', () => {
+  clearTimeout(typingTimer);
+  typingTimer = setTimeout(() => { text = say.value; compose(); }, 300);
+  clearTimeout(trackWordTimer);
+  trackWordTimer = setTimeout(() => {
+    const w = say.value.trim();
+    if (w && w !== lastTrackedWord) { lastTrackedWord = w; track('write-word', { style, text: w }); }
+  }, 1500);
+});
 say.addEventListener('keydown', e => e.stopPropagation());
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && stampArmed) { setStampArmed(false); return; }
@@ -423,8 +431,9 @@ const track = (ev, data) => {
 };
 const umamiScript = document.querySelector('script[src*="umami"]');
 if (umamiScript) umamiScript.addEventListener('load', flushEvents, { once: true });
+const eventMeta = (extra = {}) => ({ style, ...(text.trim() ? { text: text.trim() } : {}), ...extra });
 document.getElementById('undo').onclick = undo;
-document.getElementById('save').onclick = () => { wantSave = true; track('save-picture', { style }); };
+document.getElementById('save').onclick = () => { wantSave = true; track('save-picture', eventMeta()); };
 
 const linkBtn = document.getElementById('link');
 const canShare = typeof navigator.share === 'function';
@@ -449,11 +458,11 @@ linkBtn.onclick = async () => {
   const u = new URL(location.href); u.search = ''; u.hash = '';
   const url = `${u.href}?m=${await packShared()}`;
   if (canShare) {
-    try { await navigator.share({ title: 'A letter in the grass', url }); track('share-link', { style, method: 'share' }); return; }
+    try { await navigator.share({ title: 'A letter in the grass', url }); track('share-link', eventMeta({ method: 'share' })); return; }
     catch (e) { if (e?.name === 'AbortError') return; }
   }
   const copied = await copyText(url);
-  if (copied) track('share-link', { style, method: 'copy' });
+  if (copied) track('share-link', eventMeta({ method: 'copy' }));
   label(copied ? 'Copied. Send it to them' : 'Could not copy');
 };
 
@@ -1163,7 +1172,7 @@ const fontPromise = (async () => {
     applyGift();
     fit();
     compose({ gift: true, delay: 1.4 }); // a moment of plain lawn first
-    track('gift-open', { style });
+    track('gift-open', eventMeta());
   } else {
     compose();
     if (matchMedia('(hover: hover)').matches) say.focus();
