@@ -407,8 +407,9 @@ function undo() {
   paintCut();
   flowersDirty = true;
 }
+const track = (ev, data) => { try { window.umami?.track(ev, data); } catch {} };
 document.getElementById('undo').onclick = undo;
-document.getElementById('save').onclick = () => { wantSave = true; };
+document.getElementById('save').onclick = () => { wantSave = true; track('save-picture', { style }); };
 
 const linkBtn = document.getElementById('link');
 const canShare = typeof navigator.share === 'function';
@@ -433,14 +434,17 @@ linkBtn.onclick = async () => {
   const u = new URL(location.href); u.search = ''; u.hash = '';
   const url = `${u.href}?m=${await packShared()}`;
   if (canShare) {
-    try { await navigator.share({ title: 'A letter in the grass', url }); return; }
+    try { await navigator.share({ title: 'A letter in the grass', url }); track('share-link', { style, method: 'share' }); return; }
     catch (e) { if (e?.name === 'AbortError') return; }
   }
-  label((await copyText(url)) ? 'Copied. Send it to them' : 'Could not copy');
+  const copied = await copyText(url);
+  if (copied) track('share-link', { style, method: 'copy' });
+  label(copied ? 'Copied. Send it to them' : 'Could not copy');
 };
 
-document.getElementById('again').onclick = () => { giftBox.classList.remove('done'); compose({ gift: true, delay: 0.5 }); };
+document.getElementById('again').onclick = () => { track('watch-again'); giftBox.classList.remove('done'); compose({ gift: true, delay: 0.5 }); };
 document.getElementById('reply').onclick = () => {
+  track('write-back');
   setStampArmed(false);
   isGift = false; giftData = null; text = ''; say.value = ''; strokes.length = 0;
   style = 'cut'; document.documentElement.classList.remove('gift');
@@ -570,6 +574,7 @@ function stampAt(p) {
   if (s.k === 'f') s.fl = pts.map(q => makeFlower(q[0], q[1], nowSec(), handSize(), colour));
   strokes.push(s);
   if (s.k === 'c') paintCut(); else flowersDirty = true;
+  track('stamp-punjab', { style });
 }
 
 // ---------- sizing: fit the lawn into the stage area ----------
