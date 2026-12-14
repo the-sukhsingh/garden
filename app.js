@@ -429,7 +429,7 @@ const track = (ev, data) => {
     pendingEvents.push([ev, data]);
   } catch {}
 };
-const umamiScript = document.querySelector('script[src*="umami"]');
+const umamiScript = document.querySelector('script[data-website-id]');
 if (umamiScript) umamiScript.addEventListener('load', flushEvents, { once: true });
 const eventMeta = (extra = {}) => ({ style, ...(text.trim() ? { text: text.trim() } : {}), ...extra });
 document.getElementById('undo').onclick = undo;
